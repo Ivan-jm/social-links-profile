@@ -1,9 +1,16 @@
 @use "../abstract/variables" as variables;
+@use "../abstract/mixins" as mixins;
 
 .profile-card {
   margin: 0 auto;
-  width: 27.5rem;
+  min-width: 21.43rem;
+  max-width: 27.5rem;
   padding: 2rem 2.5rem;
+
+  @include mixins.respond(phone) {
+    padding: 1.5rem 2rem;
+    margin: 0.5rem 1.8rem;
+  }
 
   background-color: variables.$color-grey-medium;
   border-radius: 1rem;
@@ -22,6 +29,11 @@
 
       width: 7rem;
       height: 7rem;
+
+      @include mixins.respond(phone) {
+        width: 6.5rem;
+        height: 6.5rem;
+      }
 
       & img {
         width: 100%;
@@ -52,7 +64,7 @@
     list-style: none;
     color: variables.$color-white;
 
-    & li {
+    & li:not(:last-of-type) {
       margin-bottom: 1.2rem;
       width: 100%;
     }
@@ -68,6 +80,7 @@
 
       width: 100%;
       padding: 1rem 0;
+
       border-radius: 0.5rem;
 
       text-align: center;
@@ -77,14 +90,14 @@
 
       cursor: pointer;
 
-      &:focus {
-        outline: none;
-        box-shadow: inset 0 0 0 2px variables.$color-green;
-      }
-
       &:hover {
         background-color: variables.$color-green;
         color: variables.$color-grey-dark;
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: inset 0 0 0 2px variables.$color-green;
       }
     }
   }
